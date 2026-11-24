@@ -1,0 +1,15 @@
+[project]
+name = "resnet50-reproduction"
+version = "1.0.0"
+description = "Auditable ResNet50 reproduction and controlled fine-tuning experiments for IDAT7215"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "h5py==3.14.0",
+  "matplotlib==3.11.2",
+  "numpy==2.4.6",
+  "tensorflow==2.21.0",
+]
+
+[tool.uv]
+package = false
+

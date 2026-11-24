@@ -1,0 +1,64 @@
+# Python and local environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editors, operating systems, and local configuration
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+*.local
+
+# Raw datasets and external repositories
+AM3d/
+AMdataset/
+dataset/
+datasets/
+Augmented_data/
+
+# Training outputs, checkpoints, and recovery state
+runs/
+artifacts/
+checkpoints/
+training_backup/
+*.weights.h5
+*.keras
+*.ckpt*
+events.out.tfevents.*
+
+# Temporary logs and generated scratch files
+*.log
+*.tmp
+*.swp
+
+# Local review, superseded plans, and low-level run audit evidence
+delivery_review/
+analysis/STUDY_ONE_A_B_REPORT.md
+docs/DRY_RUN_REPORT.md
+docs/EXPERIMENT_PLAN.md
+docs/STAGE_C_PLAN.md
+analysis/stage_a/README.md
+analysis/stage_a/stage_a_training_time.csv
+analysis/stage_b/README.md
+analysis/stage_b/stage_b_training_time.csv
+analysis/stage_c/README.md
+analysis/stage_c/partial_finetune_smoke_test.json
+analysis/stage_c/stage_c_initial_weight_audit.csv
+analysis/stage_c/stage_c_parameters.csv
+analysis/study_two/smoke_test.json
+analysis/study_two/study_two_artifact_audit.csv
+analysis/study_two/study_two_initial_weight_audit.csv
+analysis/study_two/study_two_parameters.csv
+data/study_one_split.csv
+data/study_two_split.csv
+

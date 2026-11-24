@@ -1,0 +1,13 @@
+run_id,run,wall_seconds,wall_minutes,epoch_progress_seconds_sum
+A1,S2-A1-adam-seed42,448.0,7.466666666666667,0
+A2,S2-A2-sgd-seed42,446.0,7.433333333333334,0
+A3,S2-A3-rmsprop-seed42,439.0,7.316666666666666,0
+B42,S2-B1-official-frozen-seed42,1473.0,24.55,0
+B43,S2-B2-official-frozen-seed43,445.0,7.416666666666667,0
+B44,S2-B3-official-frozen-seed44,448.0,7.466666666666667,0
+C0-42,S2-C0-frozen-seed42,136.0,2.2666666666666666,0
+C1-42,S2-C1-partial-seed42,156.0,2.6,0
+C0-43,S2-C0-frozen-seed43,131.0,2.183333333333333,0
+C1-43,S2-C1-partial-seed43,156.0,2.6,0
+C0-44,S2-C0-frozen-seed44,136.0,2.2666666666666666,0
+C1-44,S2-C1-partial-seed44,156.0,2.6,0

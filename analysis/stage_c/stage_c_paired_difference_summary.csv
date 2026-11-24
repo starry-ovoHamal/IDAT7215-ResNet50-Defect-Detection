@@ -1,0 +1,4 @@
+split,n_pairs,c1_minus_c0_accuracy_mean,c1_minus_c0_accuracy_sample_sd,c1_minus_c0_precision_defect_mean,c1_minus_c0_precision_defect_sample_sd,c1_minus_c0_recall_defect_mean,c1_minus_c0_recall_defect_sample_sd,c1_minus_c0_specificity_mean,c1_minus_c0_specificity_sample_sd,c1_minus_c0_f1_defect_mean,c1_minus_c0_f1_defect_sample_sd,c1_minus_c0_roc_auc_defect_mean,c1_minus_c0_roc_auc_defect_sample_sd,c1_minus_c0_loss_mean,c1_minus_c0_loss_sample_sd
+train,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.0005240348996646086,0.000360671112861613
+val,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.0007862641025061142,0.0007419188827342345
+test,3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,5.960464477539063e-08,0.0,-0.0014827489552165691,0.0017195679486172576

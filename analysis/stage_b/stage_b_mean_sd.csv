@@ -1,0 +1,7 @@
+checkpoint,split,n_seeds,accuracy_mean,accuracy_sample_sd,precision_defect_mean,precision_defect_sample_sd,recall_defect_mean,recall_defect_sample_sd,specificity_mean,specificity_sample_sd,f1_defect_mean,f1_defect_sample_sd,roc_auc_defect_mean,roc_auc_defect_sample_sd,loss_mean,loss_sample_sd
+final,train,3,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.003072990676931416,0.00408659944202462
+final,val,3,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.0030669753226296357,0.0033689553109384194
+final,test,3,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.9999999602635702,3.44127577060238e-08,0.00184408724696065,0.0013455090106186016
+best_validation_loss,train,3,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.0006334693462122232,0.00043387289481188244
+best_validation_loss,val,3,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.000856161971266071,0.0007366943798199578
+best_validation_loss,test,3,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.9999999602635702,3.44127577060238e-08,0.002147657738532871,0.002004230964324629

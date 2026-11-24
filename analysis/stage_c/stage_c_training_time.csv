@@ -1,0 +1,7 @@
+seed,branch,run,wall_seconds,wall_minutes
+42,C0,C0-frozen-seed42,43.0,0.7166666666666667
+42,C1,C1-partial-seed42,49.0,0.8166666666666667
+43,C0,C0-frozen-seed43,45.0,0.75
+43,C1,C1-partial-seed43,52.0,0.8666666666666667
+44,C0,C0-frozen-seed44,53.0,0.8833333333333333
+44,C1,C1-partial-seed44,54.0,0.9
