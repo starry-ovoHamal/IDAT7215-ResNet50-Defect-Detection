@@ -59,6 +59,12 @@ analysis/study_two/smoke_test.json
 analysis/study_two/study_two_artifact_audit.csv
 analysis/study_two/study_two_initial_weight_audit.csv
 analysis/study_two/study_two_parameters.csv
+analysis/study_three/smoke_test.json
+analysis/study_three/study_three_artifact_audit.csv
+analysis/study_three/study_three_initial_weight_audit.csv
+analysis/study_three/study_three_parameters.csv
 data/study_one_split.csv
 data/study_two_split.csv
+data/study_three_split.csv
+data/study_three_assets_manifest.csv
 

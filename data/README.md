@@ -1,6 +1,6 @@
 # Fixed manifests
 
-The public repository does not redistribute the manifest CSV files or AMdataset
+The public repository does not redistribute the manifest CSV files or image
 images. This document records the exact sources, hashes, expected contents, and
 validation procedure needed to reproduce the fixed group splits. Both source
 CSV files use `path,label,class_id,split`, relative image paths, and the class
@@ -39,6 +39,28 @@ This shared split supports file-level group comparison, but the data audit
 found strong augmentation-family leakage evidence. Read
 `analysis/STUDY_TWO_DATA_AUDIT.md` before interpreting its metrics.
 
+## Study Three
+
+- File: `study_three_split.csv`
+- SHA-256: `41540b00172af47a193fc5b358d9207485605a23f58ebbe2ad7e50dbb4a36d81`
+- Records: 1,557 plus one header row
+- Train/Validation/Test: 1,089/159/309
+- Classes: 759 Defect, 798 Normal
+- Dataset paths are relative to `../study3_data`.
+- Images: Kaggle dataset version 1,
+  [`justin900429/3d-printer-defected-dataset`](https://www.kaggle.com/datasets/justin900429/3d-printer-defected-dataset).
+- Split source: RachelYim67
+  [`results_efficientnetv2m/three/split.csv`](https://raw.githubusercontent.com/RachelYim67/IDAT7215-3D-Defect-Detection/main/results_efficientnetv2m/three/split.csv).
+  The Xception repository's
+  [`splits/three.csv`](https://raw.githubusercontent.com/guoBaoRou308/IDAT7215-Xception/main/splits/three.csv)
+  is byte-identical.
+
+Every local image was also checked against Xception's public
+`splits/assets_manifest.csv`; all 1,557 SHA-256 values matched. No exact file
+duplicates were found, but the public filenames do not provide a reliable
+same-source/augmentation family identifier. See
+`analysis/STUDY_THREE_DATA_AUDIT.md` for the leakage-risk wording.
+
 ## Acquire and verify
 
 Run from the repository root:
@@ -50,14 +72,24 @@ curl -L \
 curl -L \
   https://raw.githubusercontent.com/RachelYim67/IDAT7215-3D-Defect-Detection/main/results_efficientnetv2m/two/split.csv \
   -o data/study_two_split.csv
+curl -L \
+  https://raw.githubusercontent.com/RachelYim67/IDAT7215-3D-Defect-Detection/main/results_efficientnetv2m/three/split.csv \
+  -o data/study_three_split.csv
+curl -L \
+  'https://www.kaggle.com/api/v1/datasets/download/justin900429/3d-printer-defected-dataset?datasetVersionNumber=1' \
+  -o ../study3_kaggle_v1.zip
 
-sha256sum data/study_one_split.csv data/study_two_split.csv
+sha256sum data/study_one_split.csv data/study_two_split.csv \
+  data/study_three_split.csv ../study3_kaggle_v1.zip
 ./scripts/run_gpu.sh validate_manifest.py
 ```
 
-The hashes must exactly match those listed above before training. The Study
-Two smoke test and trainer additionally validate the Study Two manifest against
-`../AMdataset/Augmented_data`.
+The Study Three archive SHA-256 verified for this work is
+`a24229ab7f3f4802fb7e0316b373f2b915b1faf30b00c45143479eacfaab9bcd`.
+Extract its `defected/` and `no_defected/` directories under
+`../study3_data/`. The hashes must exactly match those listed above before
+training. Each study-specific smoke test and the trainer validate paths,
+labels, counts, and full dataset coverage.
 
 ## Redistribution status
 

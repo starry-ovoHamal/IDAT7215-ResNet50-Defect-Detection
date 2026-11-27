@@ -15,13 +15,16 @@ Expected layout:
 ├── AMdataset/
 │   ├── dataset/
 │   └── Augmented_data/
+├── study3_data/
+│   ├── defected/
+│   └── no_defected/
 └── resnet50-reproduction/
 ```
 
 The image data and pretrained/downloaded weights are not included in the
 repository.
 
-Before running validation or training, obtain the two fixed split CSV files
+Before running validation or training, obtain the three fixed split CSV files
 using the source URLs and SHA-256 checks in `data/README.md`. The CSV files are
 intentionally not redistributed by this repository.
 
@@ -52,10 +55,11 @@ VENV_DIR="$PWD/.venv" ./scripts/run_gpu.sh verify_gpu.py
 VENV_DIR="$PWD/.venv" ./scripts/run_gpu.sh validate_manifest.py
 VENV_DIR="$PWD/.venv" ./scripts/run_gpu.sh smoke_test.py
 VENV_DIR="$PWD/.venv" ./scripts/run_gpu.sh study_two_smoke_test.py
+VENV_DIR="$PWD/.venv" ./scripts/run_gpu.sh study_three_smoke_test.py
 VENV_DIR="$PWD/.venv" ./scripts/run_gpu.sh partial_finetune_smoke_test.py
 ```
 
-The Study Two smoke test verifies the frozen and partial branches, expected
+The Study Two and Study Three smoke tests verify the frozen and partial branches, expected
 trainable parameters, conv5 weight updates, frozen-layer stability, and frozen
 BatchNormalization state.
 
@@ -83,6 +87,9 @@ Add `--resume` only when the matching run directory contains a valid
 
 # Study Two all 12 runs
 ./scripts/run_study_two.sh
+
+# Study Three all 12 runs
+./scripts/run_study_three.sh
 ```
 
 The pipelines are sequential, skip completed runs, resume interrupted runs
@@ -94,6 +101,13 @@ To start the Study Two pipeline in tmux on a fresh output directory:
 ```bash
 ./scripts/launch_study_two_tmux.sh
 tmux attach -t resnet50-studytwo
+```
+
+Study Three uses the corresponding launcher and session:
+
+```bash
+./scripts/launch_study_three_tmux.sh
+tmux attach -t resnet50-studythree
 ```
 
 ## Evaluation and analysis
@@ -114,6 +128,7 @@ VENV_DIR="$PWD/.venv" ./scripts/run_gpu.sh analysis/summarize_stage_a.py
 VENV_DIR="$PWD/.venv" ./scripts/run_gpu.sh analysis/summarize_stage_b.py
 VENV_DIR="$PWD/.venv" ./scripts/run_gpu.sh analysis/summarize_stage_c.py
 VENV_DIR="$PWD/.venv" ./scripts/run_gpu.sh analysis/summarize_study_two.py
+VENV_DIR="$PWD/.venv" ./scripts/run_gpu.sh analysis/summarize_study_three.py
 ```
 
 These commands are not required to inspect the committed aggregate CSV files

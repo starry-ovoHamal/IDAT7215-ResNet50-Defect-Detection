@@ -26,7 +26,7 @@ from resnet50_repro.core import (
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--study", choices=["one", "two"], default="one")
+    parser.add_argument("--study", choices=["one", "two", "three"], default="one")
     parser.add_argument("--protocol", choices=["reproduction", "official_frozen", "partial"], default="reproduction")
     parser.add_argument("--optimizer", choices=["adam", "sgd", "rmsprop"], default="adam")
     parser.add_argument("--learning-rate", type=float, default=0.001)
@@ -65,6 +65,13 @@ def main() -> None:
             "expected_splits": {"train": 2111, "val": 308, "test": 598},
             "expected_classes": {0: 947, 1: 2070},
             "class_directories": {0: "Badaug", 1: "Goodaug"},
+        },
+        "three": {
+            "manifest": root / "data" / "study_three_split.csv",
+            "dataset_root": root.parent / "study3_data",
+            "expected_splits": {"train": 1089, "val": 159, "test": 309},
+            "expected_classes": {0: 759, 1: 798},
+            "class_directories": {0: "defected", 1: "no_defected"},
         },
     }[args.study]
     manifest = study["manifest"]
